@@ -1,0 +1,12 @@
+```mermaid
+sequenceDiagram
+actor Mahasiswa
+participant "Sistem Akademik"
+participant Database
+
+Mahasiswa->>"Sistem Akademik": Request generate transkrip
+"Sistem Akademik"->>Database: Ambil data nilai semua semester
+Database-->>"Sistem Akademik": Data nilai dan SKS
+"Sistem Akademik"->>"Sistem Akademik": Hitung IPK & total SKS
+"Sistem Akademik"-->>Mahasiswa: Tampilkan transkrip akhir
+```

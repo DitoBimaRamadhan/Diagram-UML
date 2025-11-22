@@ -1,0 +1,26 @@
+@startuml
+actor Mahasiswa
+participant "Sistem Akademik" as Sistem
+participant "Database"
+participant "Dosen PA" as Dosen
+
+Mahasiswa -> Sistem : Submit KRS
+Sistem -> Database : Ambil data prasyarat & KRS
+Sistem -> Sistem : Cek prasyarat mata kuliah
+alt Prasyarat tidak terpenuhi
+    Sistem -> Mahasiswa : Tampilkan error prasyarat
+    stop
+end
+Sistem -> Sistem : Cek batas SKS (max 24)
+alt SKS melebihi batas
+    Sistem -> Mahasiswa : Tampilkan error SKS
+    stop
+end
+Sistem -> Sistem : Cek jadwal bentrok
+alt Jadwal bentrok
+    Sistem -> Mahasiswa : Tampilkan error bentrok jadwal
+    stop
+end
+Sistem -> Database : Update status KRS = 'pending approval'
+Sistem -> Dosen : Kirim notifikasi validasi KRS
+@enduml

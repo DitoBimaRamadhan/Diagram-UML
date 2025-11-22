@@ -1,0 +1,12 @@
+```mermaid
+usecaseDiagram
+actor Mahasiswa
+actor Dosen
+actor "Admin Akademik" as Admin
+
+Mahasiswa --> (Pendaftaran KRS)
+(Pendaftaran KRS) --> (Validasi KRS) : include
+Dosen --> (Approve KRS)
+Admin --> (Input Nilai)
+Mahasiswa --> (Generate Transkrip) : extend
+```

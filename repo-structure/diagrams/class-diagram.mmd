@@ -1,0 +1,45 @@
+```mermaid
+classDiagram
+User <|-- Mahasiswa
+User <|-- Dosen
+User <|-- Admin
+User <|-- CalonMahasiswa
+
+class User {
+  +String id
+  +String nama
+  +String email
+}
+
+class Mahasiswa
+class Dosen
+class Admin
+class CalonMahasiswa
+
+Mahasiswa "1" --> "*" Enrollment : mendaftar
+Enrollment "*" --> "1" Course : untuk
+Enrollment "*" --> "1" Grade : mendapatkan
+Course "1" --> "*" Schedule : terjadwal pada
+
+class Enrollment {
+  +String id
+  +String semester
+}
+
+class Course {
+  +String kode
+  +String nama
+  +int sks
+  +String prasyarat
+}
+
+class Schedule {
+  +String hari
+  +String jam
+  +String ruangan
+}
+
+class Grade {
+  +String nilai
+}
+```

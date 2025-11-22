@@ -1,0 +1,15 @@
+```mermaid
+classDiagram
+KRSManager --> KRSValidator : menggunakan
+KRSManager --> KRS : mengelola
+KRS --> Student : dimiliki
+KRS --> Course : memilih *
+
+KRSValidator --> ValidationRule : menggunakan *
+ValidationRule <|.. MaxSKSValidation
+ValidationRule <|.. CoursePrerequisiteValidation
+ValidationRule <|.. DoubleEnrollmentValidation
+
+CoursePrerequisiteValidation --> CoursePrerequisite : cek prasyarat
+CoursePrerequisite --> Course : cek prasyarat
+```

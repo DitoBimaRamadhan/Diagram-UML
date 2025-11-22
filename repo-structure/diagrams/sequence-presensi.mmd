@@ -1,0 +1,19 @@
+```mermaid
+sequenceDiagram
+participant Mahasiswa
+participant "Sistem Presensi"
+participant Database
+participant "Notification Service"
+
+Mahasiswa->>"Sistem Presensi": Scan QR Presensi
+"Sistem Presensi"->>Database: Validasi jadwal kuliah hari ini
+Database-->>"Sistem Presensi": Status validasi jadwal
+alt Jadwal valid
+    "Sistem Presensi"->>Database: Catat kehadiran
+    Database-->>"Sistem Presensi": Konfirmasi kehadiran tercatat
+    "Sistem Presensi"->>"Notification Service": Kirim notifikasi ke dosen
+    "Notification Service"-->>"Sistem Presensi": Konfirmasi notifikasi terkirim
+else Jadwal tidak valid
+    "Sistem Presensi"-->>Mahasiswa: Gagal presensi (jadwal tidak valid)
+end
+```
